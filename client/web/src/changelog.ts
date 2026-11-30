@@ -16,6 +16,13 @@ export const CHANGELOG: Day[] = [
   {
     date: "2026-11-30",
     entries: [
+      { scope: "live", text: "Whitepaper moved to a standalone site. The in-page whitepaper was removed; /whitepaper redirects to the external paper." },
+      { scope: "source", text: "Whitepaper links now point to the external site with an arrow, matching the docs cutover." },
+    ],
+  },
+  {
+    date: "2026-11-30",
+    entries: [
       { scope: "live", text: "Documentation moved to a standalone site. In-app /docs pages were removed; old paths redirect to the external docs site." },
       { scope: "source", text: "Removed the in-app docs component from the product build and pointed every Docs link to the external site with an arrow." },
     ],

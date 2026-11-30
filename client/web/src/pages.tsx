@@ -12,7 +12,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         <nav className="hdr-right" aria-label="Main navigation">
           {[
             { href: "/", label: "home" },
-            { href: "/whitepaper", label: "whitepaper" },
+            { href: "https://nathanoyewole.github.io/rampart-whitepaper-site/", label: "whitepaper ↗" },
             { href: "https://nathanoyewole.github.io/rampart-docs-site/", label: "docs ↗" },
             { href: "/changelog", label: "changelog" },
             { href: "/status", label: "status" },

@@ -34,7 +34,6 @@
     "ROADMAP.md",
     "docs/RELEASE-CHECK.md",
     "client/web/src/App.tsx",
-    "client/web/src/whitepaper.tsx",
     "client/web/src/changelog.ts"
   ],
   "forbiddenDocClaims": [

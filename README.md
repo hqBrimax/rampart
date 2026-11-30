@@ -33,9 +33,9 @@ The upgrade authority is **not** the system program. On-chain, the authority Opt
 
 The DBC path needs a new program id. It is not in the binary a judge hits.
 
-Verify the deployed payload: `python3 scripts/verify-deployment.py` (or `pnpm --dir client verify:deployment`). It reads ProgramData from two independent RPCs and checks the slot, authority and ELF digest above. It runs on every push, PR and daily in CI. `/api/status` also reports the live pin match. The same scan checks the public web source (`client/web/src/App.tsx`, `main.tsx`, `pages.tsx`, `whitepaper.tsx`, `changelog.ts`) for stale deployment claims. Do not describe the program as immutable.
+Verify the deployed payload: `python3 scripts/verify-deployment.py` (or `pnpm --dir client verify:deployment`). It reads ProgramData from two independent RPCs and checks the slot, authority and ELF digest above. It runs on every push, PR and daily in CI. `/api/status` also reports the live pin match. The same scan checks the public web source (`client/web/src/App.tsx`, `main.tsx`, `pages.tsx`, `changelog.ts`) for stale deployment claims. Do not describe the program as immutable.
 
-Documentation lives on a separate site at https://nathanoyewole.github.io/rampart-docs-site/ . The product site keeps only external Docs links with an arrow; legacy `/docs` paths redirect there. The in-app docs component and route were removed.
+Documentation lives on a separate site at https://nathanoyewole.github.io/rampart-docs-site/ . The whitepaper lives at https://nathanoyewole.github.io/rampart-whitepaper-site/ . The product site keeps only external Docs/Whitepaper links with an arrow; legacy `/docs` and `/whitepaper` paths redirect to those sites. The in-app docs and whitepaper components were removed.
 Before calling a build release-ready, run the fresh-tester release check in `docs/RELEASE-CHECK.md`: a tester gets only the quickstart, matches every live claim to the pinned build, and stops at the first claim they cannot verify.
 
 ## Guards
