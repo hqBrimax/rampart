@@ -1,3 +1,24 @@
+# Rampart — Fresh-tester release check, 30 November 2026
+
+A public note on docs/deployed drift made the release bar concrete: give a new tester only the quickstart, ask them to match documented live claims to the pinned build, and record the first step they cannot verify.
+
+## Added
+
+- `docs/RELEASE-CHECK.md`: tester protocol, evidence rules, stop-at-first-mismatch rule, output template and exit criteria.
+- `client/deployment-pin.json`: release check added to verifier document scan.
+- `README.md`: release check documented and listed in layout.
+
+## Verified
+
+- `python3 scripts/verify-deployment.py`: PASS on two RPCs; release check file contains no stale deployment claims.
+- No code, deployment or wallet changes.
+
+## Boundaries
+
+Devnet only. No mainnet, no wallet, no keys, no token claims. This is a release check, not an audit.
+
+---
+
 # Rampart — Public-site deployment wording and verifier coverage, 30 November 2026
 
 The public site still described the devnet deployment as immutable, with a renounced or system-program authority. On-chain state and `client/deployment-pin.json` say the binary is upgradeable, authority `2QXP…`, digest `78655ed3…ace59`. Earlier site wording was wrong.

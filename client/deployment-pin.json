@@ -32,6 +32,7 @@
     "AUDIT.md",
     "CHANGELOG.md",
     "ROADMAP.md",
+    "docs/RELEASE-CHECK.md",
     "client/web/src/App.tsx",
     "client/web/src/docs.tsx",
     "client/web/src/whitepaper.tsx",
