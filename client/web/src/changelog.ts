@@ -14,6 +14,12 @@ export interface Day {
 /** Curated project history, including the November public-site rebuild. */
 export const CHANGELOG: Day[] = [
   {
+    date: "2026-11-30",
+    entries: [
+      { scope: "deploy", text: "Corrected public deployment claims. The devnet program is upgradeable and digest-pinned, not immutable, and its upgrade authority is 2QXP…, not renounced or the system program. Earlier site text was wrong." },
+    ],
+  },
+  {
     date: "2026-11-17",
     entries: [
       { scope: "live", text: "Restored the live public Devnet demo flow on the product site. The browser can trigger the protected server-side runner, display execution results, and expose Solana explorer links for transaction inspection." },
@@ -64,7 +70,7 @@ export const CHANGELOG: Day[] = [
       { scope: "deploy", sha: "05253b9", text: "RAMPART_RPC is trimmed and quote-stripped before web3.js sees it. A wrapped env value was killing startup with 'Endpoint URL must start with http:'." },
       { scope: "live", sha: "98045df", text: "Demo deposit sized to the sponsor. A 0.5 SOL ask against a thinner balance aborted every run before a transaction." },
       { scope: "live", sha: "8e6806b", text: "Agent-withdraw beat is named OwnerSignatureRequired. web3.js throws before the transaction is sent, so there is no on-chain error code to invent." },
-      { scope: "source", sha: "6ded422", text: "README rewritten against the deployed program. Test count is 37, not 13. guarded_dbc_transfer is not in the devnet binary. Upgrade authority was renounced." },
+      { scope: "source", sha: "6ded422", text: "README rewritten against the deployed program. Test count is 37, not 13. guarded_dbc_transfer is not in the devnet binary. Upgrade authority is 2QXP…, not renounced; earlier text was wrong." },
     ],
   },
   {
@@ -88,7 +94,7 @@ export const CHANGELOG: Day[] = [
   {
     date: "2026-10-01",
     entries: [
-      { scope: "source", sha: "24d01ec", text: "Meteora DBC guard merged from pull request 1. In source and CI. The devnet program was already deployed with upgrade authority renounced, so this did not change the live binary." },
+      { scope: "source", sha: "24d01ec", text: "Meteora DBC guard merged from pull request 1. In source and CI. The devnet program was already deployed, so this did not change the live binary." },
       { scope: "ci", sha: "0356a12", text: "DBC tests run against a real Meteora pool fixture. A zero-copy length panic on that fixture is fixed." },
     ],
   },
@@ -101,7 +107,7 @@ export const CHANGELOG: Day[] = [
   {
     date: "2026-09-27",
     entries: [
-      { scope: "source", sha: "bd9684d", text: "First Meteora DBC-priced guard, next to the existing Pyth guard. Client wiring followed the same day. Still source-only relative to the renounced devnet program." },
+      { scope: "source", sha: "bd9684d", text: "First Meteora DBC-priced guard, next to the existing Pyth guard. Client wiring followed the same day. Still source-only relative to the digest-pinned devnet program." },
     ],
   },
   {

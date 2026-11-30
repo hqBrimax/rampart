@@ -1,3 +1,25 @@
+# Rampart — Public-site deployment wording and verifier coverage, 30 November 2026
+
+The public site still described the devnet deployment as immutable, with a renounced or system-program authority. On-chain state and `client/deployment-pin.json` say the binary is upgradeable, authority `2QXP…`, digest `78655ed3…ace59`. Earlier site wording was wrong.
+
+## Changed
+
+- `client/web/src/App.tsx`, `docs.tsx`, `whitepaper.tsx`, `changelog.ts`: corrected deployment claims. The site now says digest-pinned, upgradeable, authority `2QXP…`.
+- `client/deployment-pin.json`: added the four public web source files to the verifier's document scan and added the stale authority phrase `renounced` to forbidden claims; earlier wording was wrong.
+- `README.md`: documented the expanded scan.
+
+## Verified
+
+- `python3 scripts/verify-deployment.py`: PASS on two RPCs; docs and web source contain no stale deployment claims.
+- `pnpm --dir client run typecheck`: passed.
+- `cargo test -p rampart`: 40 tests passed (3 unit, 12 DBC snapshot, 25 litesvm integration).
+
+## Boundaries
+
+No deployment, no mainnet, no wallet, no program change. The pinned binary remains upgradeable and identified by digest. Source-only capabilities remain source-only.
+
+---
+
 # Rampart — Repository metadata and discoverability, 26 November 2026
 
 A DevSpot repo assessment flagged missing test structure, containerization and a declared tech stack. Those were metadata/discoverability gaps, not missing capabilities: Rust tests and `client/Dockerfile` already existed. This entry makes them explicit without changing deployed behaviour.

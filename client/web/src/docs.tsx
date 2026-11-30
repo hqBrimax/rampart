@@ -91,7 +91,7 @@ function Start() {
     <Frame path="/docs" title="Docs">
       <p>Rampart is a Solana program that holds an agent's trading capital in a program-owned account. The agent signs a spend request. The program allows it or refuses it.</p>
       <p>This is a public draft of the spec. It describes what the deployed binary does, what is in source only, and what is not claimed. It is not a market document and it is not a token document.</p>
-      <p>Program <span className="mono">6Ea4SqpMwVE57cghBU4LqhZBSs573cQ8o8FXDitKUHEr</span>. Deployed with <span className="mono">--final</span>. Upgrade authority is the system program and cannot be set again.</p>
+      <p>Program <span className="mono">6Ea4SqpMwVE57cghBU4LqhZBSs573cQ8o8FXDitKUHEr</span>. Upgrade authority is <span className="mono">2QXP…</span> (Option tag 1, Some). The binary is upgradeable; verify the ELF digest before relying on deployed behavior. Earlier claims of <span className="mono">--final</span> and a system-program authority were wrong.</p>
       <p>For a local client build: run <span className="mono">cd client</span>, <span className="mono">pnpm install</span>, then <span className="mono">pnpm run build:web</span>. The hosted demo is a long-running Express service; its sponsor wallet and RPC configuration remain server-side.</p>
     </Frame>
   );
@@ -110,7 +110,7 @@ function What() {
 function Live() {
   return (
     <Frame path="/docs/live" title="What is live">
-      <p>The instruction a judge can hit is <span className="mono">guarded_transfer</span> on the immutable devnet program.</p>
+      <p>The instruction a judge can hit is <span className="mono">guarded_transfer</span> on the digest-pinned devnet program.</p>
       <ul>
         <li>Destination allowlist</li>
         <li>Per-transaction USD cap</li>
@@ -119,7 +119,7 @@ function Live() {
         <li>Timelocked policy change</li>
       </ul>
       <p>Withdraw requires the owner signature. An agent attempt never reaches the chain. The demo names that refusal <span className="mono">OwnerSignatureRequired</span>.</p>
-      <p>A recorded demo run exercises accepted and rejected policy paths. Demo activity is not product usage or customer traction. The current immutable deployment's Pyth decoder has a known field-offset defect; do not treat its Pyth price-band or halted-feed checks as verified protections.</p>
+      <p>A recorded demo run exercises accepted and rejected policy paths. Demo activity is not product usage or customer traction. The current deployment's Pyth decoder has a known field-offset defect; do not treat its Pyth price-band or halted-feed checks as verified protections.</p>
     </Frame>
   );
 }
@@ -167,7 +167,7 @@ function Try() {
     <Frame path="/docs/try" title="Try it">
       <p>Demo: <a href="https://rampart.pxxl.click">rampart.pxxl.click</a></p>
       <p>Repo: <a href="https://github.com/hqBrimax/rampart">github.com/hqBrimax/rampart</a></p>
-      <p>The public RUN endpoint spends sponsor-funded Devnet SOL and is protected by per-IP and global rate limits. RAMPART_RUN_TOKEN protects the operator-only RESET endpoint; it is not required to start a public run. The sponsor wallet remains server-side. The program id on the page is the immutable deployment.</p>
+      <p>The public RUN endpoint spends sponsor-funded Devnet SOL and is protected by per-IP and global rate limits. RAMPART_RUN_TOKEN protects the operator-only RESET endpoint; it is not required to start a public run. The sponsor wallet remains server-side. The program id on the page is the digest-pinned deployment.</p>
     </Frame>
   );
 }
@@ -193,7 +193,7 @@ function Policies() {
       <li><strong>Destination allowlist:</strong> only configured recipient addresses are eligible.</li>
       <li><strong>Per-transaction cap:</strong> each request is checked against the USD-denominated transaction ceiling.</li>
       <li><strong>Epoch cap:</strong> aggregate spend is checked against the configured epoch ceiling. The legacy error name <code className="mono">DailyCapExceeded</code> does not mean a calendar day; the default epoch is approximately 15 minutes.</li>
-      <li><strong>Pyth checks:</strong> the immutable deployed decoder predates the corrected Pyth field offsets. Treat price-band and halted-feed behavior as unverified until a corrected program is deployed under a new program id.</li>
+      <li><strong>Pyth checks:</strong> the deployed decoder predates the corrected Pyth field offsets. Treat price-band and halted-feed behavior as unverified until a corrected program is deployed under a new program id.</li>
       <li><strong>Freeze:</strong> the owner can stop agent spending. Owner withdrawal remains available as a recovery path.</li>
       <li><strong>Timelock:</strong> policy updates are proposed and become effective after the configured slot delay.</li>
     </ul>
@@ -209,7 +209,7 @@ function Errors() {
     ["6026","FeedMismatch","Source only"], ["6027","PriceStale","Source only"]
   ];
   return <Frame path="/docs/errors" title="Refusal codes">
-    <p>Codes are derived from the program error enum. Source-only entries are not protections in the immutable devnet deployment.</p>
+    <p>Codes are derived from the program error enum. Source-only entries are not protections in the digest-pinned devnet deployment.</p>
     <div className="table-scroll"><table className="spec-table"><thead><tr><th>Code</th><th>Error</th><th>Scope</th></tr></thead><tbody>{codes.map(([code,name,scope]) => <tr key={code}><td className="mono">{code}</td><td className="mono">{name}</td><td>{scope}</td></tr>)}</tbody></table></div>
     <p><code className="mono">DailyCapExceeded</code> is a published legacy name for an epoch spending limit, not a calendar-day limit. Error codes are stable and must not be renumbered.</p>
   </Frame>;

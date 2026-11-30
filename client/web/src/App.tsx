@@ -119,22 +119,22 @@ export default function App() {
         </div>
       </section>
 
-      <section className="trust-strip"><div className="wrap trust-grid"><div><span>NETWORK</span><strong>Solana Devnet</strong></div><div><span>PROGRAM</span><strong>Immutable deployment</strong></div><div><span>UPGRADE AUTHORITY</span><strong>Renounced</strong></div><div><span>MAINNET</span><strong className="warning-text">Not deployed</strong></div></div></section>
+      <section className="trust-strip"><div className="wrap trust-grid"><div><span>NETWORK</span><strong>Solana Devnet</strong></div><div><span>PROGRAM</span><strong>Digest-pinned deployment</strong></div><div><span>UPGRADE AUTHORITY</span><strong>2QXP… (active)</strong></div><div><span>MAINNET</span><strong className="warning-text">Not deployed</strong></div></div></section>
 
       <section className="section wrap" id="architecture">
         <SectionTitle index="01" eyebrow="SYSTEM MODEL" title="Policy sits outside the agent." copy="The agent is an untrusted caller. Capital remains in program-controlled accounts, and the program evaluates the request before lamports move." />
         <div className="architecture-grid"><article><span className="step-index">01 / OWNER</span><h3>Configure the boundary</h3><p>The owner deposits capital, registers an agent, defines spending policy and controls the vault.</p></article><article><span className="step-index">02 / AGENT</span><h3>Request a transfer</h3><p>An authorized agent submits a destination and amount. Its key does not own the treasury.</p></article><article><span className="step-index">03 / PROGRAM</span><h3>Evaluate on-chain</h3><p>The instruction checks the destination, caps, price conditions and vault state.</p></article><article><span className="step-index">04 / RESULT</span><h3>Execute or revert</h3><p>Allowed transfers execute. A failed guard rejects the instruction atomically.</p></article></div>
       </section>
 
-      <section className="section section-border" id="security"><div className="wrap"><SectionTitle index="02" eyebrow="SECURITY MODEL" title="What is enforced — and where." copy="Deployment scope matters. Source code is not deployed protection. The distinctions below describe the immutable devnet binary, not a future release." />
+      <section className="section section-border" id="security"><div className="wrap"><SectionTitle index="02" eyebrow="SECURITY MODEL" title="What is enforced — and where." copy="Deployment scope matters. Source code is not deployed protection. The distinctions below describe the digest-pinned devnet binary, not a future release." />
         <div className="security-layout"><div className="guard-list">
           <Guard name="Destination allowlist" detail="Outbound destinations must be explicitly permitted by the vault policy." />
           <Guard name="Per-transaction USD cap" detail="Each guarded transfer is checked against its configured transaction ceiling." />
           <Guard name="Per-epoch USD limit" detail="Spending is tracked over an epoch. The published DailyCapExceeded name does not mean a calendar day." />
           <Guard name="Owner freeze and policy timelock" detail="The owner can freeze the vault; policy changes become effective after the configured delay." />
-          <Guard name="Pyth decoder, feed pinning and staleness fixes" detail="Corrected Pyth field offsets, feed identity pinning, publish-slot staleness validation and reference refresh are source-only. The immutable deployed decoder has a known field-offset defect." state="source" />
+          <Guard name="Pyth decoder, feed pinning and staleness fixes" detail="Corrected Pyth field offsets, feed identity pinning, publish-slot staleness validation and reference refresh are source-only. The deployed decoder has a known field-offset defect." state="source" />
           <Guard name="Meteora DBC curve guard" detail="Source and CI only. It gates and releases capital; Rampart does not execute swaps." state="source" />
-        </div><aside className="security-note"><span className="eyebrow">DEPLOYMENT NOTE</span><h3>Source changes do not update this program.</h3><p>The devnet deployment is immutable. The deployed Pyth decoder has a known field-offset defect. Corrected decoding, feed pinning, staleness validation, reference refresh and the DBC path require a new program ID and deployment.</p><a className="text-link" href="/docs/not-live">Read current limitations →</a></aside></div>
+        </div><aside className="security-note"><span className="eyebrow">DEPLOYMENT NOTE</span><h3>Source changes do not update this program.</h3><p>The devnet deployment is upgradeable and digest-pinned. The deployed Pyth decoder has a known field-offset defect. Corrected decoding, feed pinning, staleness validation and reference refresh require a digest-verified upgrade or a new program ID; DBC requires a new program ID.</p><a className="text-link" href="/docs/not-live">Read current limitations →</a></aside></div>
       </div></section>
 
       <section className="section wrap" id="proof"><SectionTitle index="03" eyebrow="VERIFIABLE PROOF" title="One refusal. One claim." copy="This transaction demonstrates a guarded transfer rejected because its destination was not allowlisted. It does not independently prove every guard." />

@@ -31,11 +31,16 @@
     "docs/gaps.md",
     "AUDIT.md",
     "CHANGELOG.md",
-    "ROADMAP.md"
+    "ROADMAP.md",
+    "client/web/src/App.tsx",
+    "client/web/src/docs.tsx",
+    "client/web/src/whitepaper.tsx",
+    "client/web/src/changelog.ts"
   ],
   "forbiddenDocClaims": [
     "--final",
     "immutable",
+    "renounced",
     "upgrade authority is the system program",
     "authority at offset 8..40"
   ],

@@ -117,7 +117,7 @@ function Whitepaper() {
         <Nav current="/whitepaper" />
         <h1>Rampart Whitepaper</h1>
         <p className="subtitle">On-chain policy vaults for trading agents on Solana</p>
-        <p className="subtitle">Devnet · Immutable program · Public draft · 16 November 2026</p>
+        <p className="subtitle">Devnet · Digest-pinned program · Public draft · 16 November 2026</p>
 
         <Section title="What is Rampart">
           <p>
@@ -200,7 +200,7 @@ function Whitepaper() {
         </Section>
 
         <Section title="Live guards">
-          <p>The instruction a judge can hit is <Code>guarded_transfer</Code> on the immutable devnet program.</p>
+          <p>The instruction a judge can hit is <Code>guarded_transfer</Code> on the digest-pinned devnet program.</p>
           <table className="spec-table">
             <thead>
               <tr>
@@ -256,7 +256,7 @@ function Whitepaper() {
             </a>
           </p>
           <p>
-            That transaction proves the allowlist refusal only. It does not prove the USD caps. The immutable deployed Pyth decoder was found to read incorrect fields; its price-band and halted-feed checks are therefore not claimed as reliable protections. The corrected decoder is source-only until a new program id is deployed.
+            That transaction proves the allowlist refusal only. It does not prove the USD caps. The deployed Pyth decoder was found to read incorrect fields; its price-band and halted-feed checks are therefore not claimed as reliable protections. The corrected decoder is source-only until a new program id is deployed.
           </p>
         </Section>
 

@@ -33,7 +33,7 @@ The upgrade authority is **not** the system program. On-chain, the authority Opt
 
 The DBC path needs a new program id. It is not in the binary a judge hits.
 
-Verify the deployed payload: `python3 scripts/verify-deployment.py` (or `pnpm --dir client verify:deployment`). It reads ProgramData from two independent RPCs and checks the slot, authority and ELF digest above. It runs on every push, PR and daily in CI. `/api/status` also reports the live pin match. Do not describe the program as immutable.
+Verify the deployed payload: `python3 scripts/verify-deployment.py` (or `pnpm --dir client verify:deployment`). It reads ProgramData from two independent RPCs and checks the slot, authority and ELF digest above. It runs on every push, PR and daily in CI. `/api/status` also reports the live pin match. The same scan checks the public web source (`client/web/src/App.tsx`, `docs.tsx`, `whitepaper.tsx`, `changelog.ts`) for stale deployment claims. Do not describe the program as immutable.
 
 ## Guards
 
