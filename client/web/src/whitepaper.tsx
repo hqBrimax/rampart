@@ -32,7 +32,7 @@ function Shell({ children }: { children: React.ReactNode }) {
         </div>
         <nav className="hdr-right">
           <a className="pill" href="/">home</a>
-          <a className="pill" href="/docs">docs</a>
+          <a className="pill" href="https://nathanoyewole.github.io/rampart-docs-site/" target="_blank" rel="noreferrer">docs ↗</a>
           <a className="pill" href="/changelog">changelog</a>
           <a className="pill" href="/status">status</a>
         </nav>
@@ -44,7 +44,7 @@ function Shell({ children }: { children: React.ReactNode }) {
 
 const PAGES = [
   { href: "/whitepaper", label: "Whitepaper" },
-  { href: "/docs", label: "Docs" },
+  { href: "https://nathanoyewole.github.io/rampart-docs-site/", label: "Docs ↗" },
   { href: "/changelog", label: "Changelog" },
   { href: "/status", label: "Status" },
 ];

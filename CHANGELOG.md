@@ -1,3 +1,27 @@
+# Rampart — Product docs cutover, 30 November 2026
+
+Documentation moved out of the product site into a standalone docs site at https://nathanoyewole.github.io/rampart-docs-site/ . The private source repo is `NathanOyewole/rampart-docs`; the public generated build is `NathanOyewole/rampart-docs-site`.
+
+## Changed
+
+- `client/web/src/main.tsx`: removed the in-app Docs route and added a redirect for `/docs` and `/docs/*` to the external docs site.
+- `client/web/src/App.tsx`, `whitepaper.tsx`, `pages.tsx`: every Docs link now points to the external site with an arrow.
+- `client/web/src/changelog.ts`: added the public-facing entry for the cutover.
+- `client/web/src/docs.tsx`: removed from the product build.
+- `client/deployment-pin.json`: dropped the deleted docs component from the verifier document scan.
+- `README.md`: documented the external docs site and redirect behaviour.
+
+## Verified
+
+- `python3 scripts/verify-deployment.py`: PASS on two RPCs.
+- `pnpm --dir client run typecheck` and `pnpm --dir client run build:web`: passed.
+
+## Boundaries
+
+No deployment, no mainnet, no wallet, no program change. Docs are external; the product site only links and redirects.
+
+---
+
 # Rampart — Fresh-tester release check, 30 November 2026
 
 A public note on docs/deployed drift made the release bar concrete: give a new tester only the quickstart, ask them to match documented live claims to the pinned build, and record the first step they cannot verify.

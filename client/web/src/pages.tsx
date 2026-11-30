@@ -13,7 +13,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           {[
             { href: "/", label: "home" },
             { href: "/whitepaper", label: "whitepaper" },
-            { href: "/docs", label: "docs" },
+            { href: "https://nathanoyewole.github.io/rampart-docs-site/", label: "docs ↗" },
             { href: "/changelog", label: "changelog" },
             { href: "/status", label: "status" },
           ].map((item) => <a className="pill" href={item.href} key={item.href}>{item.label}</a>)}
