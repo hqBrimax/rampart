@@ -36,6 +36,25 @@ The DBC path needs a new program id. It is not in the binary a judge hits.
 Verify the deployed payload: `python3 scripts/verify-deployment.py` (or `pnpm --dir client verify:deployment`). It reads ProgramData from two independent RPCs and checks the slot, authority and ELF digest above. It runs on every push, PR and daily in CI. `/api/status` also reports the live pin match. The same scan checks the public web source (`client/web/src/App.tsx`, `main.tsx`, `pages.tsx`, `changelog.ts`) for stale deployment claims. Do not describe the program as immutable.
 
 Documentation lives on a separate site at https://nathanoyewole.github.io/rampart-docs-site/ . The whitepaper lives at https://nathanoyewole.github.io/rampart-whitepaper-site/ . The product site keeps only external Docs/Whitepaper links with an arrow; legacy `/docs` and `/whitepaper` paths redirect to those sites. The in-app docs and whitepaper components were removed.
+## Deployment checklist & migration plan
+
+This repo now includes a deployment checklist and migration plan for the next corrected devnet binary deployment:
+
+- `docs/DEPLOYMENT-CHECKLIST.md` — step-by-step verification before and after an upgrade.
+- `docs/MIGRATION-PLAN.md` — ownership, upgrade path (upgrade in place on the same program ID), and boundaries.
+
+Before any program upgrade:
+1. Confirm the current pinned binary matches the values in `client/deployment-pin.json`.
+2. Run `python3 scripts/verify-deployment.py` → expect PASS.
+3. Run `cargo test -p rampart` and `pnpm --dir client run typecheck`.
+4. Carry out the steps in `docs/DEPLOYMENT-CHECKLIST.md` as the upgrade proceeds.
+5. After the upgrade, re-pin slot, ProgramData, authority and ELF digest; verify with `scripts/verify-deployment.py`; update `docs/verification.md`, `docs/guard-matrix.md`, and `docs/evidence/guard-matrix.md`.
+
+Migration boundaries:
+- Devnet only. No mainnet, no wallet, no keys, no token.
+- Same program ID; existing vault PDAs stay as-is; no account migration.
+- Source-only capabilities stay source-only until deployed.
+
 Before calling a build release-ready, run the fresh-tester release check in `docs/RELEASE-CHECK.md`: a tester gets only the quickstart, matches every live claim to the pinned build, and stops at the first claim they cannot verify.
 
 ## Guards

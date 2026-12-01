@@ -1,6 +1,20 @@
-# Rampart — Standalone whitepaper cutover, 30 November 2026
+# Rampart — Deployment checklist and migration plan, 30 November 2026
 
-The whitepaper moved out of the product site into a standalone site at https://nathanoyewole.github.io/rampart-whitepaper-site/ . Private source repo: `NathanOyewole/rampart-whitepaper`; public generated build: `NathanOyewole/rampart-whitepaper-site`.
+## Added
+- `docs/DEPLOYMENT-CHECKLIST.md`
+- `docs/MIGRATION-PLAN.md`
+
+These documents record the verification and migration path for the corrected devnet binary deployment. No deployment, wallet, or program change is made by these files.
+
+## Boundaries
+- Devnet only.
+- No mainnet, no wallet, no keys, no token.
+- Same program ID; existing vault PDAs stay as-is; no account migration.
+- Source-only capabilities remain source-only until deployed.
+
+---
+
+# Rampart — Standalone whitepaper cutover, 30 November 2026
 
 ## Changed
 
