@@ -301,7 +301,7 @@ export class RampartClient {
 
   async createFeed(priceRaw: number, expo = -8, status = 1): Promise<Keypair> {
     const feed = Keypair.generate();
-    const space = 0x45;
+    const space = 0x100;
     const lamports = await this.connection.getMinimumBalanceForRentExemption(
       space
     );
