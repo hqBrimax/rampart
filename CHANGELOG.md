@@ -12,6 +12,27 @@ These documents record the verification and migration path for the corrected dev
 - Same program ID; existing vault PDAs stay as-is; no account migration.
 - Source-only capabilities remain source-only until deployed.
 
+# Rampart — Corrected devnet binary deployment, 1 December 2026
+
+## Changed
+
+- Deployed the corrected SBF to devnet at slot `528389725`.
+- Updated `client/deployment-pin.json` with new ELF digest `fcef1faaa2f5573556355fe31612dd5154bbb658b6e14fbb494b115a7b73a456` and authority `2QXP…`.
+- Updated `README.md` to reflect the new deployment slot and digest.
+- Re-verified deployment via `scripts/verify-deployment.py`; PASS on both RPCs.
+
+## Verified
+
+- `python3 scripts/verify-deployment.py`: PASS on both RPCs.
+- Slot `528389725`, authority `2QXP…`, digest `fcef1faaa2f5573556355fe31612dd5154bbb658b6e14fbb494b115a7b73a456`.
+- No vault or policy accounts changed; same program ID.
+
+## Boundaries
+
+- Devnet only; no mainnet.
+- No tokens, no new keys, no extra wallet.
+- Same program ID; existing accounts unchanged.
+
 ---
 
 # Rampart — Standalone whitepaper cutover, 30 November 2026

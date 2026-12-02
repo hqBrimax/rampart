@@ -22,7 +22,7 @@ The deployable unit is the long-running Express/SPA image in `client/Dockerfile`
 
 ## What is live
 
-The devnet program is pinned to deployment slot `502362992`, ProgramData `H8Yu9Big2ui1fUfLLhppew7WErFGDW2E4v9Huvt9d74Z`, and ELF digest (bytes from offset 45) `78655ed3c76acc7291c832790daabdf103c87898f7bbcff4d6b63f5052cace59`.
+| The devnet program is pinned to deployment slot `528389725`, ProgramData `H8Yu9Big2ui1fUfLLhppew7WErFGDW2E4v9Huvt9d74Z`, and ELF digest (bytes from offset 45) `fcef1faaa2f5573556355fe31612dd5154bbb658b6e14fbb494b115a7b73a456`.
 
 The upgrade authority is **not** the system program. On-chain, the authority Option tag is `1` (Some) and decodes to `2QXPxqAR41JEDdPgdQp2MX3S4F26xNAX4uDn2sqtvS5h`. Earlier versions of this README claimed `solana program deploy --final` with a system-program authority; that claim was wrong and has been corrected. Treat the binary as upgradeable: verify the digest before relying on any statement about deployed behavior. `scripts/verify-deployment.py` does this against two independent RPCs.
 

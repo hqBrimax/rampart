@@ -2,9 +2,9 @@
   "network": "solana-devnet",
   "program": "6Ea4SqpMwVE57cghBU4LqhZBSs573cQ8o8FXDitKUHEr",
   "programData": "H8Yu9Big2ui1fUfLLhppew7WErFGDW2E4v9Huvt9d74Z",
-  "deploymentSlot": 502362992,
+  "deploymentSlot": 528389725,
   "upgradeAuthority": "2QXPxqAR41JEDdPgdQp2MX3S4F26xNAX4uDn2sqtvS5h",
-  "elfSha256": "78655ed3c76acc7291c832790daabdf103c87898f7bbcff4d6b63f5052cace59",
+  "elfSha256": "fcef1faaa2f5573556355fe31612dd5154bbb658b6e14fbb494b115a7b73a456",
   "payloadOffset": 45,
   "rpcEndpoints": [
     "https://api.devnet.solana.com",
